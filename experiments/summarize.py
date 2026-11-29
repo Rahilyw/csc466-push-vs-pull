@@ -102,7 +102,7 @@ def write_summary(root: Path, *, allow_legacy: bool = False):
         writer.writeheader()
         writer.writerows(rows)
     (root / "summary.json").write_text(json.dumps({
-        "runs": [str(p.relative_to(root)) for p in paths],
+        "runs": [p.relative_to(root).as_posix() for p in paths],
         "source_sha256": results[0]["source_sha256"],
         "completeness": completeness,
         "latency_summary": "mean and sample standard deviation of per-run quantiles; not pooled quantiles",

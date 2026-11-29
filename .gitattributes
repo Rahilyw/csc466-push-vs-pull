@@ -1,2 +1,6 @@
 # Store generated CSV tables consistently across platforms.
 *.csv text eol=lf
+
+# Keep Python sources LF everywhere: experiment results record a SHA-256 of
+# src/pushpull/*.py, so a CRLF checkout would not match the published runs.
+*.py text eol=lf

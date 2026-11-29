@@ -21,6 +21,36 @@ Entry template — copy this block to the top of the log:
 
 ---
 
+## 2026-11-29 — Windows reproducibility fix and remaining work
+**Who:** Rahil
+**Done:**
+- Reviewed the repository after the benchmark. Code, the 160-run benchmark and its audits are complete; `main` matched `origin/main` and every local documentation link resolved.
+- On a Windows checkout (Python 3.13.5), `python -m pytest` gave **81 passed, 3 failed** in `tests/test_summary.py`. Cause: `core.autocrlf` checked out `src/pushpull/*.py` with CRLF, so `source_fingerprint()` no longer matched the published `33b8d6e1…` fingerprint.
+- Added `*.py text eol=lf` to `.gitattributes`, so the Windows checkout now reproduces the published fingerprint. No change to `src/pushpull/`.
+- The summary-test fixture now plans against the archived pilot logs' own fingerprint, so later edits to `src/pushpull` do not break those checks.
+- `summarize.py` now writes run paths with forward slashes; on Windows it had written backslashes into `summary.json`.
+- Verified on Windows: **84 passed**. Reanalysis of copies of the pilot and the `peers8-rate1-pull5` batch reproduced both published summary files exactly (ignoring line endings).
+- Opened [PR #2](https://github.com/Rahilyw/csc466-push-vs-pull/pull/2) from `fix/windows-reproducibility`.
+
+**Decisions / problems:**
+- First tried normalizing line endings inside `source_fingerprint()`, but any edit to `experiment.py` changes the fingerprint itself and breaks the match with published runs. Reverted in favour of `.gitattributes`.
+- Existing Windows clones need a one-time re-checkout of the `.py` files to pick up LF.
+- The Vercel check fails on PR #2 and also on `main`, so it predates this change. The site is published by GitHub Pages, whose checks pass. The Vercel build log has not been read yet.
+
+**Next:**
+- [ ] Review and merge PR #2 (team)
+- [ ] Read the Vercel build log or disconnect the repository from Vercel (Rahil)
+- [ ] Comparison plots in `results/plots/`: p95 and traffic against pull interval, ring-size scaling, idle traffic (unassigned)
+- [ ] Final report in `docs/report/` (team)
+- [ ] Presentation and demo in `docs/presentations/` (team)
+- [ ] Bi-weekly update 4 covering the November 19 benchmark; confirm the due date (unassigned)
+- [ ] Record whether updates 1 and 2 were posted on the course thread, or post them (Rahil)
+- [ ] Hamzah and Prabhnoor add their work since the proposal to the logbook and README credits (Hamzah, Prabhnoor)
+
+**Links:** [PR #2](https://github.com/Rahilyw/csc466-push-vs-pull/pull/2) · [`.gitattributes`](.gitattributes) · [summary validation](experiments/summarize.py) · [summary tests](tests/test_summary.py)
+
+---
+
 ## 2026-11-19 — Longer benchmark verification
 **Who:** Adithyakrishna Arunkumar / Adi (`akaAdiArun`)
 

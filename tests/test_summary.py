@@ -30,6 +30,9 @@ def sample(tmp_path, monkeypatch):
         result = json.loads((directory / "result.json").read_text())
         configs.append(Config(**result["config"]))
     manifest = pilot.build_manifest(configs)
+    # The archived logs were produced by the pilot-era source; plan against that
+    # fingerprint so later edits to src/pushpull do not invalidate these checks.
+    manifest["source_sha256"] = result["source_sha256"]
     (root / "manifest.json").write_text(json.dumps(manifest))
     return root, summary, manifest
 
