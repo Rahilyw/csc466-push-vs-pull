@@ -155,7 +155,7 @@ values, and push and pull replay exactly the same workload for the same seed. So
 comparison is on identical update sequences, not on different random luck. We also
 alternated which mode ran first, so neither one always ran on a fresher machine.
 
-The timeline at the bottom shows one run. Sixty seconds of writes, then twenty-five seconds
+The timeline on the right shows one run. Sixty seconds of writes, then twenty-five seconds
 of settling, which is long enough for a change to cross four hops even at a five-second pull
 interval. Then twenty seconds with no writes at all, where we measure idle traffic. Every
 run lasts exactly 105 seconds, however fast it converges, so traffic counts compare fairly.
@@ -313,7 +313,8 @@ long latency tail.
 
 And if peers drop out and come back, which we didn't test, the usual answer is a hybrid:
 push for speed, plus an occasional pull so a returning peer can catch up on what it missed.
-That's exactly what Demers and colleagues suggested, and it's our main piece of future work.
+Demers and colleagues made a similar choice, backing up fast spreading with an occasional
+full comparison between neighbours, and it's our main piece of future work.
 
 ## Slide 17 — What our results don't show · 1:20 · clock 27:40 · Prabhnoor
 
@@ -331,12 +332,12 @@ to a real network.
 
 ## Slide 18 — What we learned, and what's next · 1:10 · clock 28:50 · Prabhnoor
 
-Two lessons. First, verify before you measure. Writing the plan down before each batch, and
+Three lessons. First, verify before you measure. Writing the plan down before each batch, and
 refusing to summarize incomplete data, caught real problems before they reached a chart.
 Second, write down the model. Once we had two simple formulas, a surprising result became
 something we could explain and predict.
 
-A third, more practical lesson: small engineering details decide whether results are
+Third, a more practical lesson: small engineering details decide whether results are
 trustworthy. Matched seeds, fixed windows and a shared clock sound boring, but without them
 none of the comparisons you saw would be fair.
 
