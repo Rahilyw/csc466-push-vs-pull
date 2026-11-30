@@ -8,7 +8,8 @@ speaker handovers.
 **Speakers (proposed):** Rahil slides 1–5 (7:00) · Hamzah slides 6–9 (7:30) ·
 Adi slides 10–13 (7:20) · Prabhnoor slides 14–20 (8:10).
 
-Slides match [final-presentation-deck.md](final-presentation-deck.md). Each heading gives
+**Deck:** [Gamma presentation](https://gamma.app/docs/pdhvay7hi6gxecd). Its 20 slides match
+[final-presentation-deck.md](final-presentation-deck.md) one to one. Each heading gives
 the slide's time budget and the running clock when it ends. Rehearse with a timer. If
 you are more than 20 seconds behind at a checkpoint, skip the sentences marked
 *(optional)* until you catch up. Every number comes from `results/README.md` and the
