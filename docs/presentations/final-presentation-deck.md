@@ -1,8 +1,10 @@
 # Push vs Pull: Keeping P2P Data Synchronized
 
+<!-- Slide content for final-presentation.pptx (built by build_deck.js). Speaker notes and timing live in final-presentation-script.md. -->
+
 CSC 466 Final Presentation · University of Victoria · Fall 2026
 
-Rahil Wijeyesekera · Hamzah Banday · Prabhnoor Singh · Adithyakrishna Arunkumar
+Rahil Wijeyesekera · Hamzah Banday · Adithyakrishna Arunkumar · Prabhnoor Singh
 
 ---
 
@@ -18,9 +20,9 @@ A shared task list lives on 8 peers. You tick a box on one of them.
 
 # The answer up front
 
-- **4× to 43×** — how much longer pull's p95 latency was than push's at 100 ms delay (8 peers)
-- **0 vs 64** — messages per second while idle: push vs pull at a 0.5 s interval
-- **2 of 12** — settings where pull sent fewer messages than push, and it still sent more bytes in both
+- **4× to 43×**: how much longer pull's p95 latency was than push's at 100 ms delay (8 peers)
+- **0 vs 64**: messages per second while idle: push vs pull at a 0.5 s interval
+- **2 of 12**: settings where pull sent fewer messages than push, and it still sent more bytes in both
 
 ---
 
@@ -30,6 +32,8 @@ A shared task list lives on 8 peers. You tick a box on one of them.
 
 - **Push:** forward each new version to both neighbours immediately; drop duplicates
 - **Pull:** every interval, ask each neighbour for anything newer, in one round trip
+
+Builds in three clicks (figures/strategies-step0.png to step3.png): push reaches every peer in 4 hops; pull waits for a poll, then moves one hop per poll.
 
 ---
 
@@ -72,7 +76,7 @@ Builds on Demers et al., *Epidemic Algorithms for Replicated Database Maintenanc
 | Pull interval | 0.5 s · 2 s · 5 s |
 | Added one-way delay | 0 ms · 100 ms |
 | Ring size | 8 peers · 4 and 16 for scaling |
-| Seeds | 5 per setting; push and pull replay the same workload |
+| Seeds | 5 per setting, replayed by both modes |
 
 ![Each run: 60 s of writes, 25 s settling, 20 s idle; traffic counted over all 105 s](figures/run-timeline.png)
 
@@ -157,15 +161,20 @@ Push p95 ≈ hops × 100 ms. Pull stays **3.7× to 4.6×** higher at every size.
 - Five seeds per setting; we report means ± SD, not confidence intervals
 - Bytes exclude TCP/IP headers
 
+None of these change the direction of the results; they limit how far the exact numbers carry to a real network.
+
 ---
 
 # What we learned, and what's next
 
 - **Verify before you measure:** manifests and audits caught gaps early
 - **Write down the model:** formulas turned a surprise into an explanation
+- **Small details decide trust:** matched seeds, fixed windows and one clock
 - **Next:** peer outages and recovery
 - **Next:** a push + periodic pull hybrid
 - **Next:** real machines, real network delay
+
+**The hybrid, from our model (an estimate, not a measurement):** a pull every 30 s on top of push adds 112 messages per run (+12% on push's 960 at 1 update/s) and about 1 idle message/s instead of 64.
 
 ---
 
@@ -177,8 +186,19 @@ Push p95 ≈ hops × 100 ms. Pull stays **3.7× to 4.6×** higher at every size.
 
 ---
 
-# Thank you — questions?
+# Thank you. Questions?
 
-github.com/Rahilyw/csc466-push-vs-pull
+github.com/Rahilyw/csc466-push-vs-pull (with a QR code: figures/repo-qr.png)
 
-Rahil Wijeyesekera · Hamzah Banday · Prabhnoor Singh · Adithyakrishna Arunkumar
+Rahil Wijeyesekera · Hamzah Banday · Adithyakrishna Arunkumar · Prabhnoor Singh
+
+---
+
+# Backup slides (for questions only)
+
+- **Latency in all 12 eight-peer settings:** push and pull median and p95, with pull ÷ push p95 at 100 ms
+- **Traffic in all 12 eight-peer settings:** messages, kilobytes and pull idle messages per second
+- **How we measured:** how p95 is computed, how the 100 ms delay is added, why a ring
+- **Why the 0 ms results vary between seeds:** pull medians ± SD at 0 ms and 100 ms
+
+Numbers come from `backup-data.json`, exported from the verified batch summaries.
