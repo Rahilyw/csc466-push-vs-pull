@@ -48,11 +48,11 @@ Slides 21–24 are backup slides for Q&A only; they have no time budget.
 | 13 Two formulas predict every message count | Adi | 1:45 | 23:45 | 21:10 |
 | 14 Silence is free for push, not for pull | Adi | 1:10 | 24:55 | 22:20 |
 | 15 Bigger rings stretch both tails | Adi | 1:05 | **26:00** | 23:25 |
-| 16 When would you choose each? | Prabhnoor | 1:10 | 27:10 | 24:35 |
-| 17 What our results don't show | Prabhnoor | 0:55 | 28:05 | 25:30 |
-| 18 What we learned, and what's next | Prabhnoor | 0:55 | 29:00 | 26:25 |
-| 19 Three takeaways | Prabhnoor | 0:40 | 29:40 | 27:05 |
-| 20 Thank you | Prabhnoor | 0:20 | **30:00** | 27:25 |
+| 16 When would you choose each? | Prabhnoor | 1:30 | 27:30 | 24:55 |
+| 17 What our results don't show | Prabhnoor | 0:45 | 28:15 | 25:40 |
+| 18 What we learned, and what's next | Prabhnoor | 0:45 | 29:00 | 26:25 |
+| 19 Three takeaways | Prabhnoor | 0:45 | 29:45 | 27:10 |
+| 20 Thank you | Prabhnoor | 0:15 | **30:00** | 27:25 |
 
 Rehearse with a stopwatch running from 0:00. At each handover, the person taking over
 reads the clock. More than 20 seconds behind means Hamzah cuts [FLEX] lines; more than 20
@@ -375,57 +375,60 @@ will now turn all of this into advice.
 
 ## Slide 16 — When would you choose each?
 
-> ⏱ **Prabhnoor** · 1:10 · next slide at **27:10**
+> ⏱ **Prabhnoor** · 1:30 · next slide at **27:30**
 
 Thanks, Adi. So what would we recommend?
 
-[→ row 1] If your system updates rarely or sits idle a lot, like a configuration service,
-use push: it sends nothing when nothing changes. [→ row 2] If changes need to reach everyone
-quickly, like a shared document or a game lobby, use push too: its tail is roughly the hop
-count times the network delay. [→ row 3] If you can tolerate several seconds of staleness and
-must cap the message count at a high update rate, a long-interval pull can send fewer
-messages, but expect more bytes and a long tail. [→ row 4] And if peers drop out and come
-back, which we didn't test, the usual answer is a hybrid: push for speed, plus an
-occasional pull so a returning peer can catch up.
+[→ row 1] If your system updates rarely or sits idle, use push: it sends nothing when
+nothing changes. [→ row 2] If changes must reach everyone quickly, use push too: its tail is
+roughly hops times network delay. [→ row 3] If you can tolerate seconds of
+staleness and must cap the message count, a long-interval pull sends fewer messages, but
+more bytes and a long tail. [→ row 4] And if peers drop out and come back, which we didn't
+test, use a hybrid: push for speed, plus an occasional pull so a returning peer can catch up.
+
+[→ bottom row] You've used all three. Your phone gets push notifications over one shared
+connection, so the radio can sleep instead of every app polling. Bitcoin is a hybrid: nodes
+push a new transaction's ID, and peers missing it pull the full transaction. And
+Amazon's Dynamo has replicas compare hash trees in the background, like our last row.
 
 ## Slide 17 — What our results don't show
 
-> ⏱ **Prabhnoor** · 0:55 · next slide at **28:05**
+> ⏱ **Prabhnoor** · 0:45 · next slide at **28:15**
 
-First, the limits. Everything ran on one machine over loopback, with
-delay added in our own messaging layer, so there's no loss, jitter or bandwidth limit. The
-ring never had crashes or rejoins, which is exactly where pull is said to shine. Regular
-writes and polls can line up differently between seeds, adding variance at zero delay. With five seeds we report means and standard deviations, not
-confidence intervals. Byte counts also exclude TCP and IP headers, which would add more to
-pull. None of these change the direction of our results.
+First, the limits. Everything ran on one machine, with delay added in our own
+messaging layer: no loss, jitter or bandwidth limit. The ring never had crashes
+or rejoins, which is where pull is said to shine. Regular writes and polls add variance at
+zero delay, and five seeds give means and standard deviations, not confidence intervals.
+Byte counts exclude TCP and IP headers, which would add more to pull. None of this changes
+the direction of our results.
 
 ## Slide 18 — What we learned, and what's next
 
-> ⏱ **Prabhnoor** · 0:55 · next slide at **29:00**
+> ⏱ **Prabhnoor** · 0:45 · next slide at **29:00**
 
-Three lessons. First, verify before you measure: writing the plan down before each batch, and
-refusing to summarize incomplete data, caught real problems before they reached a chart.
-Second, write down the model: two formulas turned a surprise into something we could
-predict. Third, small details decide trust: matched seeds, fixed windows and one clock are
-what make these comparisons fair.
+Three lessons. Verify before you measure: a written plan, and a summary that refuses
+incomplete data, caught real problems early. Write down the model: two formulas turned a
+surprise into a prediction. And small details decide trust: matched seeds, fixed windows and
+one clock make the comparisons fair.
 
-Next, we'd test peer outages and recovery; the hybrid, where our model says a pull every
-thirty seconds would add only about twelve percent more messages; and real machines with
-real network delay.
+Next: peer outages and recovery; the hybrid, where our model says a pull every thirty
+seconds adds only about twelve percent more messages; and real machines with real delay.
 
 ## Slide 19 — Three takeaways
 
-> ⏱ **Prabhnoor** · 0:40 · next slide at **29:40**
+> ⏱ **Prabhnoor** · 0:45 · next slide at **29:45**
 
-Three things to remember. [→ 1] One: push had the
-lower tail latency in all twelve eight-peer settings, often by seconds, and it's silent when
-idle. [→ 2] Two: pull is tunable, but its latency follows its timer and its polling never
-stops. [→ 3] Three: the update rate decides. The rarer the updates, the more clearly push
-comes out ahead. So for that ticked box on the task list: push it.
+Three things to remember. [→ 1] Push had the lower tail latency in all twelve eight-peer
+settings, and it's silent when idle. [→ 2] Pull is tunable, but its latency follows its
+timer and its polling never stops. [→ 3] And the update rate decides: the rarer the updates,
+the more clearly push wins.
+
+[→ verdict row] So all three hypotheses held, with one twist: pull can send fewer messages,
+but never fewer bytes. For that ticked box on the task list: push it.
 
 ## Slide 20 — Thank you
 
-> ⏱ **Prabhnoor** · 0:20 · next slide at **30:00**
+> ⏱ **Prabhnoor** · 0:15 · next slide at **30:00**
 
-Thank you for listening. Our code, raw data and every result we showed are on GitHub at the
+Thank you. Our code, raw data and every result we showed are on GitHub at the
 link on screen. We're happy to take your questions.

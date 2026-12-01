@@ -151,6 +151,8 @@ Push p95 ≈ hops × 100 ms. Pull stays **3.7× to 4.6×** higher at every size.
 | Can tolerate seconds of staleness and must cap message count | **Long-interval pull** | Fewer messages, but more bytes and a long tail |
 | Has peers that drop out and return | **Push + occasional pull** | Pull lets a peer catch up (not tested here) |
 
+**Where you've seen this:** phone notifications (push over one shared connection, so the radio can sleep) · Bitcoin (push a transaction's ID, pull the full transaction) · Amazon Dynamo (replicas compare hash trees in the background).
+
 ---
 
 # What our results don't show
@@ -183,6 +185,8 @@ None of these change the direction of the results; they limit how far the exact 
 1. **Push** had the lower p95 in all 12 eight-peer settings and is silent when idle
 2. **Pull** is tunable, but its latency follows its timer and its polling never stops
 3. **The update rate decides:** the rarer the updates, the more clearly push wins
+
+**H1 ✓ · H2 ✓** with a twist: fewer messages, never fewer bytes **· H3 ✓**
 
 ---
 

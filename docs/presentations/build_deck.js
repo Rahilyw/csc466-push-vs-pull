@@ -396,7 +396,18 @@ setSection("Prabhnoor · what it means (26:00 → 30:00)");
 		[c("Can tolerate seconds of staleness and must cap message count"), pick("Long-interval pull", HEX.accent5, HEX.accent2), c("Fewer messages, but more bytes and a long tail")],
 		[c("Has peers that drop out and return"), pick("Push + occasional pull", HEX.lt2, HEX.dk1), c("The pull lets a returning peer catch up (not tested here)")],
 	];
-	s.addTable(rows, { x: M, y: 1.55, w: CW, colW: [4.6, 2.9, 4.63], rowH: [0.5, 0.95, 0.95, 0.95, 0.95], fontFace: BODY, fontSize: 18, color: HEX.dk1, valign: "middle", margin: [0, 0.12, 0, 0] });
+	s.addTable(rows, { x: M, y: 1.45, w: CW, colW: [4.6, 2.9, 4.63], rowH: [0.45, 0.8, 0.8, 0.8, 0.8], fontFace: BODY, fontSize: 18, color: HEX.dk1, valign: "middle", margin: [0, 0.12, 0, 0] });
+	// Real systems that make each choice.
+	T(s, "Where you’ve seen this", { x: M, y: 5.35, w: CW, h: 0.35, fontSize: 15, color: HEX.accent3 });
+	const seen = [
+		["Phone notifications", HEX.accent1, "Push over one shared connection, so the radio can sleep instead of every app polling"],
+		["Bitcoin", HEX.dk1, "A hybrid: nodes push a new transaction’s ID; peers missing it pull the full transaction"],
+		["Amazon Dynamo", HEX.dk1, "Replicas compare hash trees in the background and copy what’s missing: the occasional catch-up"],
+	];
+	seen.forEach(([name, color, text], i) => {
+		T(s, [run(name, { fontFace: HEAD, fontSize: 18, color, breakLine: true }), run(text, { fontSize: 15, color: HEX.accent3 })],
+			{ x: M + i * 4.15, y: 5.75, w: 3.85, h: 1.1, paraSpaceAfter: 2 });
+	});
 }
 
 // 17 · Limits
@@ -455,10 +466,14 @@ setSection("Prabhnoor · what it means (26:00 → 30:00)");
 		[run("The update rate decides: the rarer the updates, the more clearly "), P("push"), run(" wins")],
 	];
 	items.forEach((r, i) => {
-		const y = 1.65 + i * 1.3;
+		const y = 1.45 + i * 1.12;
 		T(s, String(i + 1), { x: M, y, w: 0.8, h: 1.0, fontFace: HEAD, fontSize: 44, color: DARK.muted, valign: "middle" });
 		T(s, r, { x: 1.55, y, w: 11.1, h: 1.0, fontSize: 25, color: DARK.text, valign: "middle" });
 	});
+	// Verdicts for the hypotheses set up on slide 5.
+	const V = (h, color) => run(h, { fontFace: HEAD, color });
+	T(s, [V("H1 ✓", DARK.push), run("   ·   "), V("H2 ✓", DARK.pull), run(" with a twist: fewer messages, never fewer bytes"), run("   ·   "), V("H3 ✓", DARK.pull)],
+		{ x: M, y: 4.95, w: CW, h: 0.5, fontSize: 21, color: DARK.soft, valign: "middle" });
 	rule(s, 5.75, DARK.line);
 	T(s, [run("For that ticked box on the task list: "), P("push it.")], { x: M, y: 5.95, w: CW, h: 0.6, fontSize: 24, color: DARK.soft });
 }
