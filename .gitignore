@@ -10,3 +10,6 @@ desktop.ini
 ~$*
 # Large scratch logs; commit the CSVs the report actually uses
 results/raw/scratch/
+
+# Node packages for docs/presentations/build_deck.js
+node_modules/
