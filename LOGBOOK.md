@@ -21,6 +21,85 @@ Entry template — copy this block to the top of the log:
 
 ---
 
+## 2026-12-21 — Project website finalized
+**Who:** Rahil
+**Done:**
+- Merged the `final-presentation` branch into `main`, so the slides, script, speaker reading scripts, figures, plots and `experiments/plot.py` are published.
+- Added the final report as [`docs/report/push-vs-pull-final-report.pdf`](docs/report/push-vs-pull-final-report.pdf) with an [overview page](docs/report/README.md) (abstract, contents, and where each cited source lives in the repository).
+- Rewrote the homepage as the final project website: the question, design, findings with plots and hypothesis verdicts, the final presentation, a paraphrased summary of classmates' questions and our answers, limitations and future work.
+- Aligned the homepage with the report: push echoes updates to its sender (an echo-free push would send 540 messages, fewer than 5 s pull's 672), all peers start polling together, and pull skipped versions in 726 write/peer pairs.
+- Updated the contributions from the report's Appendix A and added each member's part of the presentation. Updated the deliverables table.
+
+**Decisions / problems:**
+- Classmates' questions are paraphrased without names because the site is public.
+- The report's companion script `replicate466.py` was submitted with the report and is not in the repository.
+- The final presentation video is in the course Teams channel and is not hosted here.
+
+**Status of earlier open items:**
+- [x] PR #2 merged
+- [x] Comparison plots in `results/plots/`
+- [x] Final report in `docs/report/`
+- [x] Final presentation in `docs/presentations/`
+- [x] Updates 1 and 2 posted in Teams (November 13)
+- [x] Hamzah's and Prabhnoor's work credited (report Appendix A)
+- [ ] Vercel check on `main` still unexplained; GitHub Pages is the published site
+- [ ] A separate bi-weekly update 4 was not recorded
+
+**Links:** [website](https://rahilyw.github.io/csc466-push-vs-pull/) · [final report](docs/report/README.md) · [final presentation](docs/presentations/final-presentation.pdf)
+
+---
+
+## 2026-12-19 — Replied to feedback on the final report
+**Who:** Adithyakrishna Arunkumar / Adi
+**Done:**
+- A classmate suggested numbering each writer's writes with one sequence, so a pull request carries one number per writer instead of one version per key. Adi replied that saving about 13.2 bytes per request would close the 5 s byte gap (report Section 16). A writer's latest sequence number does not prove a peer received that writer's earlier updates to other keys, though, so missing updates would need tracking. A smaller summary also leaves pull's polling delay unchanged.
+
+**Links:** [report overview](docs/report/README.md)
+
+---
+
+## 2026-12-14 — Final report submitted
+**Who:** Prabhnoor (primary author), Hamzah (review), Rahil, Adi
+**Done:**
+- Posted the 28-page final report in the course Teams channel for the December 14 deadline. It covers the design, the 160-run benchmark, per-hop delay, the message-count model, bytes by message type, idle traffic, skipped versions, writer-sensitivity checks, limitations, a proposed outage experiment and per-seed appendices.
+- New analysis beyond the presentation: push's sender echo (removing it would cut 960 messages to 540), per-hop delay (push about 101 ms per hop; pull about 243 ms for the first hop and about 500 ms for each further hop), and 726 skipped write/peer pairs under pull.
+- Appendix A records contributions and AI use. An updated copy was exported on December 20.
+
+**Links:** [report PDF](docs/report/push-vs-pull-final-report.pdf) · [overview](docs/report/README.md)
+
+---
+
+## 2026-12-06 to 2026-12-10 — Feedback on the final presentation
+**Who:** Adithyakrishna Arunkumar / Adi, Prabhnoor
+**Done:**
+- Classmates highlighted the bytes result (pull's 672 messages still carried more bytes than push's 960) and the convergence and completeness checks. They asked whether a version-vector digest would let pull win on bytes, and whether push plus a slow background pull would help peers that were offline.
+- Adi (December 8): a digest shrinks requests, but mismatched digests need an extra round trip. Both implementations were kept simple on purpose to isolate the push/pull trade-off. The hybrid was considered in the proposal but kept out of scope.
+- Prabhnoor (December 10): compare digests on total bytes across the whole exchange, which seems most promising for large stores with few changes per poll. Test the hybrid with an outage and reconnect, measuring catch-up, recovery time and extra idle bytes.
+
+**Links:** [discussion summary](README.md#discussion-and-feedback)
+
+---
+
+## 2026-12-02 — Final presentation recorded and posted
+**Who:** Rahil, Hamzah, Adi, Prabhnoor
+**Done:**
+- Recorded the 30-minute, 20-slide presentation with all four members: Rahil (slides 1–3), Hamzah (4–12), Adi (13–15) and Prabhnoor (16–20). Rahil posted the video in the course Teams channel ahead of the December 4 deadline.
+
+**Links:** [slides](docs/presentations/final-presentation.pdf) · [script](docs/presentations/final-presentation-script.md)
+
+---
+
+## 2026-11-29 to 2026-12-01 — Final presentation built
+**Who:** Rahil
+**Done:**
+- Wrote the slide content, figures and a timed 30-minute script with rehearsal checkpoints. Hamzah's section is the time buffer, with [FLEX] lines that can be cut.
+- Rebuilt the deck as a generated PowerPoint (`build_deck.js`) and generated the result plots from the verified summaries (`experiments/plot.py`).
+- Added hypothesis verdicts, real-world examples (phone notifications, Bitcoin, Dynamo) and large-type reading scripts for each speaker.
+
+**Links:** [deck source](docs/presentations/final-presentation-deck.md) · [plots](results/plots) · commits `004265e`…`8473aa3`
+
+---
+
 ## 2026-11-29 — Windows reproducibility fix and remaining work
 **Who:** Rahil
 **Done:**
@@ -48,6 +127,14 @@ Entry template — copy this block to the top of the log:
 - [ ] Hamzah and Prabhnoor add their work since the proposal to the logbook and README credits (Hamzah, Prabhnoor)
 
 **Links:** [PR #2](https://github.com/Rahilyw/csc466-push-vs-pull/pull/2) · [`.gitattributes`](.gitattributes) · [summary validation](experiments/summarize.py) · [summary tests](tests/test_summary.py)
+
+---
+
+## 2026-11-20 to 2026-11-21 — Replied to feedback on Update 3
+**Who:** Adithyakrishna Arunkumar / Adi, Rahil
+**Done:**
+- On peer churn: the pilot kept all peers online. Pull keeps polling, so a returning peer catches up. Push forwards only on first acceptance, so it can leave a peer permanently stale. Rahil proposed recording whether the peer ever converges, and testing a version exchange on reconnect.
+- On pull's variable latency at 0 ms: each hop waits for the next poll and those waits add up. Suggested replaying writes at different offsets relative to the polls, or reporting the 10th, 50th and 90th percentiles.
 
 ---
 
@@ -161,6 +248,15 @@ Entry template — copy this block to the top of the log:
 - [ ] Run the planned repeated eight-peer experiments and idle windows; record actual results
 
 **Links:** [peer](src/pushpull/peer.py) · [transport](src/pushpull/transport.py) · [peer tests](tests/test_peers.py) · [transport tests](tests/test_transport.py)
+
+---
+
+## 2026-11-13 — Bi-weekly update PDFs posted
+**Who:** Adithyakrishna Arunkumar / Adi
+**Done:**
+- Posted bi-weekly update 1 and update 2 as PDFs in the course Teams channel.
+
+**Links:** [update 1 PDF](docs/updates/update-01.pdf) · [midterm PDF](docs/updates/update-02-midterm.pdf)
 
 ---
 
